@@ -89,6 +89,20 @@ def post():
 
     return redirect(url_for('dashboard'))
 
+@app.route('/post/delete/<int:post_id>')
+def delete_post(post_id):
+    if 'username' not in session:
+        return redirect(url_for('index'))
+
+    post = Post.query.get(post_id)
+    user = User.query.filter_by(username=session['username']).first()
+
+    if post and post.user_id == user.id:
+        db.session.delete(post)
+        db.session.commit()
+
+    return redirect(url_for('dashboard'))
+
 
 if __name__ == '__main__':
     with app.app_context():
